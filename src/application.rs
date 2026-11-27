@@ -18,7 +18,6 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-use gettextrs::gettext;
 use adw::prelude::*;
 use adw::subclass::prelude::*;
 use gtk::{gio, glib};
@@ -97,17 +96,25 @@ impl PlaywrightApplication {
 
     fn show_about(&self) {
         let window = self.active_window().unwrap();
-        let about = adw::AboutDialog::builder()
-            .application_name("Playwright")
-            .application_icon("io.github.vani_tty1.playwright")
-            .developer_name("Giovanni")
-            .version(VERSION)
-            .developers(vec!["Giovanni"])
-            // Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
-            .translator_credits(&gettext("translator-credits"))
-            .copyright("© 2026 Giovanni")
-            .build();
+        let about = adw::AboutDialog::from_appdata(
+            "/io/github/vani_tty1/playwright/io.github.vani_tty1.playwright.metainfo.xml",
+            Some(VERSION),
+        );
+
+        about.set_developers(&["Giovanni"]);
+        about.set_translator_credits("Tanslator Name");
+        about.set_copyright("© 2026 Giovanni");
+        // .application_name("Playwright")
+        // .application_icon("io.github.vani_tty1.playwright")
+        // .developer_name("Giovanni")
+        // .version(VERSION)
+        // .developers(vec!["Giovanni"])
+        // Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
+        // .translator_credits(&gettext("translator-credits"))
+        // .copyright("© 2026 Giovanni")
+        // .build();
 
         about.present(Some(&window));
     }
 }
+
