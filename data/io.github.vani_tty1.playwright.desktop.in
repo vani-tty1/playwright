@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Playwright
+Exec=playwright
+Icon=io.github.vani_tty1.playwright
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true
