@@ -19,7 +19,7 @@ jobs:
           submodules: recursive
       - name: Run flatpak-builder-lint
         run: |
-          flatpak-builder-lint --gha-format manifest build-aux/io.github.vani_tty1.playwright.yaml
+          flatpak-builder-lint --gha-format manifest io.github.vani_tty1.playwright.yaml
 
   flatpak:
     name: "Build"
@@ -42,7 +42,7 @@ jobs:
     - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
       with:
         bundle: playwright.flatpak
-        manifest-path: build-aux/io.github.vani_tty1.playwright.yaml
+        manifest-path: io.github.vani_tty1.playwright.yaml
         cache-key: flatpak-builder-${{ github.sha }}
         arch: ${{ matrix.variant.arch }}
         run-tests: true
